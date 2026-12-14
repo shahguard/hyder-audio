@@ -45,6 +45,33 @@ python -m venv .venv
 .venv\Scripts\python.exe tools\bench_clip.py path\to\clip.wav --model base --language auto
 ```
 
+## Packaging (Windows `onedir`)
+
+Build a standalone `dist\HydraVoice\HydraVoice.exe` folder (CPU-only v1, excluding `cudnn*.dll`, `*-asio.dll`, and `hf_xet`):
+
+```powershell
+.venv\Scripts\pyinstaller.exe build.spec --noconfirm
+```
+
+Run the packaged app:
+```powershell
+dist\HydraVoice\HydraVoice.exe
+```
+
+## Manual Test Checklist (v1)
+
+- [ ] **First-run flow:** Delete or rename `%APPDATA%\HydraVoice\config.json`, launch app -> verify model download progress bar, offline Retry error handling, 2s mic test meter, and how-to screen.
+- [ ] **Notepad (English):** Click floating green button (or press `Ctrl+Alt+Space`), confirm Notepad keeps focus, speak `"Um hello comma new line world full stop"`, stop -> confirm `Hello,\nWorld.` pastes and previous clipboard is restored.
+- [ ] **Chrome text box:** Focus a web input, press `Ctrl+Alt+Space`, speak, press again -> confirm hotkey is swallowed (no stray space) and text pastes.
+- [ ] **Microsoft Word:** Dictate a multi-sentence paragraph and verify formatting/paste.
+- [ ] **VS Code:** Dictate into an editor tab and terminal (test `Use Shift+Insert` in Settings if using a legacy console).
+- [ ] **Slack:** Dictate into a Slack message box (including `new line` without prematurely submitting).
+- [ ] **Admin-level app (e.g. elevated PowerShell / Task Manager):** Focus an elevated window and dictate -> confirm Hydra Voice shows the clear Administrator/UIPI error tooltip instead of crashing or silently failing.
+- [ ] **Hindi & mixed Hindi-English:** Dictate Hindi and Hinglish sentences with `base` and `small` (`auto` and `hi`).
+- [ ] **Quick tap & drag:** Tap `< 0.3s` (ignored, returns to `idle`); drag button across monitors (does not trigger recording, remembers position).
+- [ ] **Tray & Settings:** Test **Start/Stop**, **Pause Hotkey**, **Settings...** (change hotkey, model, mic, dictionary, snippets, Ollama toggle), and **Quit**.
+- [ ] **Ollama fallback:** Enable LLM cleanup with Ollama stopped -> confirm silent fallback to rule-based cleanup; start Ollama with `qwen2.5:1.5b` -> confirm self-corrections (`"Tuesday, no, Wednesday"` -> `"Wednesday"`).
+
 ## Troubleshooting
 - **No microphone detected:** Connect a mic, check Windows Sound privacy settings, and select the device in **Settings -> Microphone**.
 - **Model download failed (offline):** Connect to the internet for the first run and click **Retry** in the First-Run wizard. Models are cached in `%APPDATA%\HydraVoice\models`.
