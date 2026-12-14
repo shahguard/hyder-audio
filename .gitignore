@@ -1,0 +1,17 @@
+# Python / Virtualenv
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# PyInstaller build outputs
+build/
+dist/
+*.log
+
+# Local OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.andromity/
